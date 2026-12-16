@@ -31,7 +31,7 @@ Astro static site (`output: 'static'`) plus Cloudflare Pages Functions (`functio
 - The panel optimizes photos in the browser before upload: max 1280px, WebP (JPEG fallback), quality stepped down until ≤350 KB, EXIF/GPS stripped by the canvas redraw. Max 8 per listing; the API rejects files over 3 MB.
 - Local test: `npx astro build --base / && npx wrangler pages dev dist --kv GUIA --binding ADMIN_PASSWORD=test`.
 
-**Layout** (`src/layouts/Layout.astro`): wraps the page with `<html>`, SEO meta tags and Google Fonts. Pass `noindex` to keep a page out of search engines.
+**Layout** (`src/layouts/Layout.astro`): wraps the page with `<html>`, SEO meta tags (canonical, Open Graph) and Google Fonts. Pass `noindex` to keep a page out of search engines.
 
 ## Tailwind Tokens
 
@@ -58,7 +58,7 @@ Images live in `public/images/`. The filenames are:
 
 ## Deployment
 
-**Primary:** Cloudflare Pages project `conecta-litoral`, connected to GitHub: every push to `main` deploys to `https://conecta-litoral.pages.dev`, other branches get preview URLs. Build command `npx astro build --base /`, output `dist`. Bindings: KV `GUIA` (`conecta-litoral-guia` in production, `conecta-litoral-guia-preview` in previews) and secret `ADMIN_PASSWORD`. Custom domain `conectalitoral.cl` is not connected yet. The old direct-upload project `conectalitoral` was deleted (2026-11-26).
+**Primary:** Cloudflare Pages project `conecta-litoral`, connected to GitHub: every push to `main` deploys to `https://conecta-litoral.pages.dev`, other branches get preview URLs. Build command `npx astro build --base /`, output `dist`. Bindings: KV `GUIA` (`conecta-litoral-guia` in production, `conecta-litoral-guia-preview` in previews) and secret `ADMIN_PASSWORD`. Custom domains `conectalitoral.cl` and `www.conectalitoral.cl` are connected (zone in the same Cloudflare account, nameservers `thaddeus`/`wanda.ns.cloudflare.com`, two proxied CNAMEs to `conecta-litoral.pages.dev`). `astro.config.mjs` `site` is `https://conectalitoral.cl`; `Layout.astro` always points `canonical`/`og:url` there and uses `public/images/compartir.jpg` (1200×630) as the share image. The old direct-upload project `conectalitoral` was deleted (2026-11-26).
 
 **GitHub Pages** (`.github/workflows/deploy.yml`) still builds with `base: '/conecta-litoral/'` from `astro.config.mjs`; it serves the static site only (no API, so the Guía shows example cards and `/admin` does not work).
 
